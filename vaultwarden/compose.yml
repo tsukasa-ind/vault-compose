@@ -1,0 +1,12 @@
+services:
+  vw:
+    image: vaultwarden/server:1.37.1
+    environment:
+      DOMAIN: "https://vw.tsukasa-ind.co.jp"
+      ADMIN_TOKEN: $ADMIN_TOKEN
+      EXPERIMENTAL_CLIENT_FEATURE_FLAGS: ssh-key-vault-item,ssh-agent
+    volumes:
+      - ./vw-data:/data
+    restart: unless-stopped
+    ports:
+      - 9180:80
